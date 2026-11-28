@@ -30,7 +30,7 @@ public class Door : MonoBehaviour, IInteractable
     }
 
     [ContextMenu("Interact Door")]
-    public void Interact()
+    public void Interact(PlayerCharacter character)
     {
         if(_isOpen == true)
         {

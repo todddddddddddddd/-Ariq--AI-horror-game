@@ -8,6 +8,8 @@ public class InputManager : MonoBehaviour, IPlayerActions
     public UnityEvent<Vector2> OnMoveInput;
     public UnityEvent<bool> OnSprintInput;
 
+    public UnityEvent OnInteractInput;
+
     void Awake()
     {
         _inputAction = new GameInputAction();
@@ -30,7 +32,7 @@ public class InputManager : MonoBehaviour, IPlayerActions
     {
         if (context.performed)
         {
-            Debug.Log("Interact");
+            OnInteractInput?.Invoke();
         }
     }
 
@@ -53,4 +55,5 @@ public class InputManager : MonoBehaviour, IPlayerActions
             Debug.Log("no");
         }
     }
+
 }
