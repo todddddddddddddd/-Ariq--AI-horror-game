@@ -17,6 +17,8 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     public bool IsSprint => _isSprint;
 
+    public bool Enabled {get; private set;} = true;
+
     [SerializeField] private CharacterController _characterController;
 
     void Start()
@@ -35,11 +37,13 @@ public class PlayerCharacterMovement : MonoBehaviour
 
     public void Move()
     {
-        CalculateVelocityXZ(); 
-        CalculateVelocityY(); 
-        
-        Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
-        _characterController.Move(velocity); 
+        if(Enabled == true){
+            CalculateVelocityXZ(); 
+            CalculateVelocityY(); 
+            
+            Vector3 velocity = new Vector3(_velocityXZ.x, _velocityY, _velocityXZ.z);
+            _characterController.Move(velocity); 
+        }
     }
 
     public void SetMoveDirection(Vector2 inputDirection) 
@@ -110,5 +114,10 @@ public class PlayerCharacterMovement : MonoBehaviour
         {
             _currentSpeed = 0;
         }
+    }
+
+    public void SetEnabled(bool isEnabled)
+    {
+        Enabled = isEnabled;
     }
 }

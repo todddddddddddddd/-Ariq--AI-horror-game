@@ -5,9 +5,9 @@ using static GameInputAction;
 public class InputManager : MonoBehaviour, IPlayerActions 
 {
     private GameInputAction _inputAction;
+
     public UnityEvent<Vector2> OnMoveInput;
     public UnityEvent<bool> OnSprintInput;
-
     public UnityEvent OnInteractInput;
 
     void Awake()
@@ -46,13 +46,12 @@ public class InputManager : MonoBehaviour, IPlayerActions
         if (context.performed)
         {
             OnSprintInput?.Invoke(true);
-            Debug.Log("Sprint");
         }
 
         if (context.canceled)
         {
             OnSprintInput?.Invoke(false);
-            Debug.Log("no");
+
         }
     }
 

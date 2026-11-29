@@ -22,7 +22,6 @@ public class PlayerCharacterStamina : MonoBehaviour
     void Update()
     {
         CalculateStamina(); 
-        Debug.Log(_currentStamina);
     }
 
     public void CalculateStamina()

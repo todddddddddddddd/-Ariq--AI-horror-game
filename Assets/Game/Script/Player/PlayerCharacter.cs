@@ -6,11 +6,17 @@ public class PlayerCharacter : MonoBehaviour
     [SerializeField] private PlayerCharacterStamina _stamina;
     [SerializeField] private InventoryManager _inventory;
     [SerializeField] private InteractDetector _interactDetector;
+    [SerializeField] private CameraManager _camera;
+    [SerializeField] private InputManager _input;
 
     public PlayerCharacterMovement Movement => _movement;
     public PlayerCharacterStamina Stamina => _stamina;
     public InventoryManager Inventory => _inventory;
     public InteractDetector InteractDetector => _interactDetector;
+    public CameraManager Camera => _camera;
+    public InputManager Input => _input;
+
+    public bool IsHiding {get; private set;}
     
     private void Awake()
     {
@@ -26,5 +32,10 @@ public class PlayerCharacter : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void SetIsHiding(bool isHiding)
+    {
+        IsHiding = isHiding;
     }
 }
