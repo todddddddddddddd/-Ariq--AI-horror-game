@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerCharacterStamina : MonoBehaviour
@@ -9,13 +10,20 @@ public class PlayerCharacterStamina : MonoBehaviour
 
     [SerializeField] private PlayerCharacterMovement _characterMovement;
 
+    private Coroutine _stopRegenStaminaCoroutine;
+    private bool _isWaitingRegenStamina;
+
+    [SerializeField] private AudioSource _breathingAudio;
+
     void Awake()
     {
         _currentStamina = _maxStamina;
     }    
     void Start()
     {
-        
+        _currentStamina = _maxStamina;
+
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
     }
 
     // Update is called once per frame
@@ -28,6 +36,14 @@ public class PlayerCharacterStamina : MonoBehaviour
     {
         if (_characterMovement.IsSprint)
         {
+            if(_stopRegenStaminaCoroutine != null)
+            {
+                StopCoroutine(_stopRegenStaminaCoroutine);
+                _stopRegenStaminaCoroutine = null;
+            }
+
+            _isWaitingRegenStamina = false;
+
             if(_currentStamina > 0)
             {
                 _currentStamina  = _currentStamina - _sprintStaminaCost * Time.deltaTime;
@@ -39,8 +55,23 @@ public class PlayerCharacterStamina : MonoBehaviour
         }
         else
         {
-            _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;
+            if (_currentStamina < _maxStamina)
+            {
+                _currentStamina = _currentStamina + _staminaRegenValue * Time.deltaTime;    
+            }else if (_isWaitingRegenStamina == false)
+            {
+                _stopRegenStaminaCoroutine = StartCoroutine(StopRegenStaminaWait());
+                _isWaitingRegenStamina = true;
+            }
         }
         _currentStamina = Mathf.Clamp (_currentStamina,0,_maxStamina);
+        HUDManager.Instance.StaminaUI.SetStaminaFill(_currentStamina, _maxStamina);
+        _breathingAudio.volume = 1 - (_currentStamina / _maxStamina);
+    }
+
+    private IEnumerator StopRegenStaminaWait()
+    {
+        yield return new WaitForSeconds(1f);
+        HUDManager.Instance.StaminaUI.SetVisible(false);
     }
 }

@@ -6,14 +6,18 @@ public class SightPerception : MonoBehaviour
     [SerializeField] private Transform _eyePosition;
     [SerializeField] private float _viewDistance = 10f;
     [SerializeField] private float _viewAngle = 70f;
+    [SerializeField] private float _attackDistance = 2f;
     [SerializeField] private LayerMask _targetLayer;
 
     public bool CanSeePlayer { get; private set; }
+    public bool PlayerInAttackRange {get; private set;}
+
     public Vector3 LastSeenPosition { get; private set; }
 
     private void Update()
     {
         CanSeePlayer = CheckSight();
+        Debug.Log(PlayerInAttackRange);
     }
 
     public bool CheckSight()
@@ -49,6 +53,7 @@ public class SightPerception : MonoBehaviour
             if(hit.transform == _target)
             {
                 LastSeenPosition = _target.position;
+                PlayerInAttackRange = distance <= _attackDistance;
                 return true;
             }
         }

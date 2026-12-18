@@ -18,6 +18,7 @@ public class Door : MonoBehaviour, IInteractable
     
     public UnityEvent OnDoorOpen;
     public UnityEvent OnDoorClose;
+    public UnityEvent OnOpenLockedDoor;
     void Start()
     {
         
@@ -29,7 +30,6 @@ public class Door : MonoBehaviour, IInteractable
         
     }
 
-    [ContextMenu("Interact Door")]
     public void Interact(PlayerCharacter character)
     {
         if (_isLocked == true)
@@ -39,6 +39,10 @@ public class Door : MonoBehaviour, IInteractable
             {
                 _isLocked = false;
                 Open();
+            }
+            else
+            {
+                OnOpenLockedDoor?.Invoke();
             }
         }
         else

@@ -48,4 +48,13 @@ public class GhostAIController : MonoBehaviour
 
         gameObject.SetActive(false);
     }
+
+    public bool Attack()
+    {
+        if (_target == null || _target.IsHiding) return false;
+        if (!_sightPerception.CanSeePlayer || !_sightPerception.PlayerInAttackRange) return false;
+
+        _target.Die();
+        return true;
+    }
 }

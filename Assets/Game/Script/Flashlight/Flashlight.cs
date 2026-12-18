@@ -15,9 +15,11 @@ public class Flashlight : MonoBehaviour
     {
         _batteryLevel = _initialBatteryLevel;
     }
-    void Start()
+    private void Start()
     {
-        
+        _batteryLevel = _initialBatteryLevel;
+
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
     }
 
     // Update is called once per frame
@@ -59,11 +61,15 @@ public class Flashlight : MonoBehaviour
                 _batteryLevel = 0;
                 _light.enabled = false;
             }
+            HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel,
+                                                              _initialBatteryLevel);
         }
     }
 
     public void RefillBatteryLevel()
     {
         _batteryLevel = _initialBatteryLevel;
+
+        HUDManager.Instance.BatteryLevelUI.UpdateBatteryUI(_batteryLevel, _initialBatteryLevel);
     }
 }

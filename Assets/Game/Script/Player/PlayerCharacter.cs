@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlayerCharacter : MonoBehaviour
 {
@@ -18,7 +19,10 @@ public class PlayerCharacter : MonoBehaviour
     public InputManager Input => _input;
     public Flashlight Flashlight => _flashlight;
 
+    public UnityEvent OnDeath;
+
     public bool IsHiding {get; private set;}
+    public bool IsDead {get; private set;}
     
     private void Awake()
     {
@@ -39,5 +43,14 @@ public class PlayerCharacter : MonoBehaviour
     public void SetIsHiding(bool isHiding)
     {
         IsHiding = isHiding;
+    }
+
+    public void Die()
+    {
+        if(IsDead)return;
+        
+        IsDead = true;
+
+        OnDeath?.Invoke();
     }
 }

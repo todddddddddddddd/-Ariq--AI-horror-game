@@ -5,8 +5,6 @@ public class ShowGhostGameEvent : GameEventBase
     [SerializeField] private GameObject _ghostObject;
     [SerializeField] private bool _isDestroyAfterFinished;
 
-    
-
     public override void Trigger()
     {
         if(_ghostObject != null)
