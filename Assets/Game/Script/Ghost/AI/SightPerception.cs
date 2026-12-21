@@ -17,7 +17,6 @@ public class SightPerception : MonoBehaviour
     private void Update()
     {
         CanSeePlayer = CheckSight();
-        Debug.Log(PlayerInAttackRange);
     }
 
     public bool CheckSight()
@@ -53,7 +52,7 @@ public class SightPerception : MonoBehaviour
             if(hit.transform == _target)
             {
                 LastSeenPosition = _target.position;
-                PlayerInAttackRange = distance <= _attackDistance;
+                // PlayerInAttackRange = distance <= _attackDistance;
                 return true;
             }
         }

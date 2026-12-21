@@ -13,6 +13,8 @@ public class GhostAIController : MonoBehaviour
     private NavMeshAgent _navMeshAgent;
     [SerializeField]
     private PlayerCharacter _target;
+
+    [SerializeField] private GameObject _player;
     [SerializeField]
     private SightPerception _sightPerception;
 
@@ -24,6 +26,15 @@ public class GhostAIController : MonoBehaviour
     public PlayerCharacter Target => _target;
     public SightPerception SightPerception => _sightPerception;
 
+    private void Update()
+    {   
+        Debug.Log($"Target: {_player.transform.position}");
+        Debug.Log($"Last Seen: {_sightPerception.LastSeenPosition}");
+        Debug.Log($"Destination: {_navMeshAgent.destination}");
+
+        Debug.Log($"CanSeePlayer: {_sightPerception.CanSeePlayer}");
+        Debug.Log($"IsHiding: {_target.IsHiding}");
+    }
     public void Despawn()
     {
         StartCoroutine(DespawnAfterEndOfFrame());
