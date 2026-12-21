@@ -25,7 +25,6 @@ public class TriggerBox : MonoBehaviour
     {
         if(other.CompareTag(_tag) && _isActive == true)
         {
-            
             OnTrigger?.Invoke();
             if(_isOneTime == true)
             {
@@ -33,14 +32,6 @@ public class TriggerBox : MonoBehaviour
             }
         }
     }
-    void Start()
-    {
-        
-    }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    
 }
