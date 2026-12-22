@@ -28,20 +28,40 @@ public class GhostAIController : MonoBehaviour
 
     private void Update()
     {   
-        Debug.Log($"Target: {_player.transform.position}");
-        Debug.Log($"Last Seen: {_sightPerception.LastSeenPosition}");
-        Debug.Log($"Destination: {_navMeshAgent.destination}");
+         Debug.Log(
+        $"Agent Enabled: {_navMeshAgent.enabled} | " +
+        $"Active: {_navMeshAgent.isActiveAndEnabled} | " +
+        $"On NavMesh: {_navMeshAgent.isOnNavMesh} | " +
+        $"Has Path: {_navMeshAgent.hasPath} | " +
+        $"Path Pending: {_navMeshAgent.pathPending}"+
 
-        Debug.Log($"CanSeePlayer: {_sightPerception.CanSeePlayer}");
-        Debug.Log($"IsHiding: {_target.IsHiding}");
+        $"Agent Position: {_navMeshAgent.transform.position}\n" +
+        $"Path Status: {_navMeshAgent.pathStatus}"
+    );
+
+    
+
+    if (_navMeshAgent.isOnNavMesh)
+    {
+        Debug.Log($"Destination: {_navMeshAgent.destination}");
+    }
+    else
+    {
+        Debug.LogWarning("GHOST AGENT IS NOT ON NAVMESH!");
+    }
+
+    Debug.Log($"Ghost Position: {transform.position}");
+    Debug.Log($"Last Seen: {_sightPerception.LastSeenPosition}");
     }
     public void Despawn()
     {
+        Debug.Log("DESPAWN METHOD CALLED!");
         StartCoroutine(DespawnAfterEndOfFrame());
     }
 
     private IEnumerator DespawnAfterEndOfFrame()
     {
+        Debug.Log("Despawn Coroutine Started");
         if(_behaviorGraphAgent != null)
         {
             _behaviorGraphAgent.SetVariableValue("CanSeeTarget", false);
@@ -52,11 +72,13 @@ public class GhostAIController : MonoBehaviour
         {
             _navMeshAgent.ResetPath();
             _navMeshAgent.enabled = false;
+            Debug.Log("NavMeshAgent Disabled!");
         }
 
         OnDespawn?.Invoke();
         yield return new WaitForEndOfFrame();
 
+        Debug.Log("Ghost GameObject Disabled!");
         gameObject.SetActive(false);
     }
 

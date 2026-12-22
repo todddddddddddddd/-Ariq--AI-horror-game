@@ -4,8 +4,8 @@ using System.Collections;
 public class PlayAudioGameEvent : GameEventBase
 {
     [SerializeField] private AudioSource _bgmAudio;
-    [SerializeField] private RadioSound _radioSound;
-    [SerializeField] private float _duration = 3f;
+    [SerializeField] private AudioSource _sfxAudio;
+    [SerializeField] private float _duration = 4f;
 
     public override void Trigger()
     {
@@ -13,9 +13,9 @@ public class PlayAudioGameEvent : GameEventBase
         {
             _bgmAudio.Stop();
         }
-        if(_radioSound != null)
+        if(_sfxAudio != null)
         {
-            _radioSound.PlayAudioRadio();
+            _sfxAudio.Play();
 
             StartCoroutine(MusicOnAfterDuration());
         }
@@ -24,6 +24,10 @@ public class PlayAudioGameEvent : GameEventBase
 
     public override void Finish()
     {
+        if(_sfxAudio != null)
+        {
+            _sfxAudio.Stop();
+        }
         if(_bgmAudio != null)
         {
             _bgmAudio.Play();

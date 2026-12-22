@@ -6,7 +6,6 @@ public class JumpScareGameEvent : GameEventBase
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] private GameObject _ghostObject;
     [SerializeField] private Transform _player;
-    [SerializeField] private float _distanceGhost = 1f;
     [SerializeField] private float _jumpScareDuration = 5f;
     [SerializeField] private bool _isDestroyAfterFinished;
 
@@ -21,6 +20,8 @@ public class JumpScareGameEvent : GameEventBase
             _ghostObject.transform.LookAt(targetPosition);
 
             StartCoroutine(HideGhostAfterDuration());
+
+            Debug.Log(_ghostObject);
         }
         base.Trigger();
     }

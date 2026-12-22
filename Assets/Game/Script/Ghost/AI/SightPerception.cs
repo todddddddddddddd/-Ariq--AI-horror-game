@@ -12,7 +12,7 @@ public class SightPerception : MonoBehaviour
     public bool CanSeePlayer { get; private set; }
     public bool PlayerInAttackRange {get; private set;}
 
-    public Vector3 LastSeenPosition { get; private set; }
+    public Vector3 LastSeenPosition { get; set; }
 
     private void Update()
     {
@@ -52,7 +52,7 @@ public class SightPerception : MonoBehaviour
             if(hit.transform == _target)
             {
                 LastSeenPosition = _target.position;
-                // PlayerInAttackRange = distance <= _attackDistance;
+                PlayerInAttackRange = distance <= _attackDistance;
                 return true;
             }
         }

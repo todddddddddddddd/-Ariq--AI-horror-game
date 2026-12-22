@@ -18,7 +18,15 @@ public partial class SetLastSeenPositionAction : Action
 
     protected override Status OnUpdate()
     {
+        if (AI.Value == null && AI.Value.SightPerception == null)
+        {
+            return Status.Failure;
+        }
+
+        LastSeenPosition.Value = AI.Value.SightPerception.LastSeenPosition;
+        
         return Status.Success;
+
     }
 
     protected override void OnEnd()
